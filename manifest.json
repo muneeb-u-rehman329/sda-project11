@@ -1,0 +1,185 @@
+{
+  "projects": [
+    "atlas-dev",
+    "lakehouse-durable",
+    "openlakehouse"
+  ],
+  "volume_mounts": {
+    "atlas-dev-web-1": [],
+    "atlas-dev-postgres-1": [
+      {
+        "name": "atlas-dev_metadata",
+        "target": "/var/lib/postgresql/data",
+        "type": "volume"
+      }
+    ],
+    "atlas-dev-storage-1": [
+      {
+        "name": "atlas-dev_objects",
+        "target": "/data",
+        "type": "volume"
+      }
+    ],
+    "openlakehouse-frontend": [],
+    "openlakehouse-backend": [
+      {
+        "name": null,
+        "target": "/opt/spark-conf/spark-defaults.conf",
+        "type": "bind"
+      }
+    ],
+    "openlakehouse-trino": [
+      {
+        "name": null,
+        "target": "/etc/trino/catalog",
+        "type": "bind"
+      }
+    ],
+    "lakehouse-durable-polaris": [],
+    "lakehouse-durable-db": [
+      {
+        "name": "lakehouse-durable_catalog-db",
+        "target": "/var/lib/postgresql/data",
+        "type": "volume"
+      }
+    ],
+    "openlakehouse-keycloak": [
+      {
+        "name": null,
+        "target": "/opt/keycloak/data/import/realm-export.json",
+        "type": "bind"
+      },
+      {
+        "name": "openlakehouse_keycloak-data",
+        "target": "/opt/keycloak/data/h2",
+        "type": "volume"
+      }
+    ],
+    "openlakehouse-polaris-bootstrap": [
+      {
+        "name": null,
+        "target": "/bootstrap.sh",
+        "type": "bind"
+      }
+    ],
+    "openlakehouse-polaris": [],
+    "openlakehouse-minio": [
+      {
+        "name": "openlakehouse_minio-data",
+        "target": "/data",
+        "type": "volume"
+      }
+    ],
+    "openlakehouse-postgres": [
+      {
+        "name": "openlakehouse_postgres-data",
+        "target": "/var/lib/postgresql/data",
+        "type": "volume"
+      }
+    ],
+    "openlakehouse-openbao": [
+      {
+        "name": "64ce8105094dad38e2406c791d2de44fefdad85dca929bbff982ca47d280d0fe",
+        "target": "/openbao/file",
+        "type": "volume"
+      },
+      {
+        "name": "f18869beefe88df609001b39b31797092f0ecc94e0c252f2ae2134a3f32256a8",
+        "target": "/openbao/logs",
+        "type": "volume"
+      }
+    ],
+    "openlakehouse-redis": [
+      {
+        "name": "openlakehouse_redis-data",
+        "target": "/data",
+        "type": "volume"
+      }
+    ],
+    "openlakehouse-traefik": [
+      {
+        "name": null,
+        "target": "/etc/traefik/dynamic.yml",
+        "type": "bind"
+      },
+      {
+        "name": null,
+        "target": "/etc/traefik/traefik.yml",
+        "type": "bind"
+      }
+    ]
+  },
+  "images": {
+    "atlas-dev-web-1": {
+      "reference": "atlas-dev-tests:latest",
+      "id": "sha256:539edcc083662de782a8708b0d990e3618013733d1f3e5f9ff4543fedd6c3a35"
+    },
+    "atlas-dev-postgres-1": {
+      "reference": "postgres@sha256:e62fbf9d3e2b49816a32c400ed2dba83e3b361e6833e624024309c35d334b412",
+      "id": "sha256:902c76d336c21f1cf7976e89935d137e712aa89dc245096beb839c9887faee4a"
+    },
+    "atlas-dev-storage-1": {
+      "reference": "rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c",
+      "id": "sha256:76e467ade73b068c8ff814d870c37e6e4d704c95f9b40e7edca4d0ef06d458c1"
+    },
+    "openlakehouse-frontend": {
+      "reference": "openlakehouse-frontend",
+      "id": "sha256:e38b383d700964e376e954a6bbe95383acced63d19f24de546d65adfe496c43e"
+    },
+    "openlakehouse-backend": {
+      "reference": "openlakehouse-backend",
+      "id": "sha256:285e314dd3d74749b57bcae044a26fd29e745bacb5a7d672f7d8b56988426614"
+    },
+    "openlakehouse-trino": {
+      "reference": "openlakehouse-trino",
+      "id": "sha256:358dcec25b50c80af451d8ee3a90046d4298cec60d555b7a51f89dde83604472"
+    },
+    "lakehouse-durable-polaris": {
+      "reference": "apache/polaris@sha256:f2a9a03f4e6ef40045c629bbd0d83d404f638e5900759438f5f4b6711a93d61c",
+      "id": "sha256:21b8f59fe442c85de6c60c90c2bc4cdedd8d42917a149171ff0be0799cae9221"
+    },
+    "lakehouse-durable-db": {
+      "reference": "postgres:16.4",
+      "id": "sha256:902c76d336c21f1cf7976e89935d137e712aa89dc245096beb839c9887faee4a"
+    },
+    "openlakehouse-keycloak": {
+      "reference": "quay.io/keycloak/keycloak:26.0.7",
+      "id": "sha256:5b0b5e6bc3b955cf550baf1c7c3927f6546b1ea0f4864fbb3920dfd678b60ff7"
+    },
+    "openlakehouse-polaris-bootstrap": {
+      "reference": "curlimages/curl:8.11.1",
+      "id": "sha256:9b23c989cdb641988d7a866b742f5085d8ea331cad9fbbb978988de5436e68be"
+    },
+    "openlakehouse-polaris": {
+      "reference": "apache/polaris:latest",
+      "id": "sha256:21b8f59fe442c85de6c60c90c2bc4cdedd8d42917a149171ff0be0799cae9221"
+    },
+    "openlakehouse-minio": {
+      "reference": "rustfs/rustfs:latest",
+      "id": "sha256:76e467ade73b068c8ff814d870c37e6e4d704c95f9b40e7edca4d0ef06d458c1"
+    },
+    "openlakehouse-postgres": {
+      "reference": "postgres:16.4",
+      "id": "sha256:902c76d336c21f1cf7976e89935d137e712aa89dc245096beb839c9887faee4a"
+    },
+    "openlakehouse-openbao": {
+      "reference": "openbao/openbao:2.1.1",
+      "id": "sha256:b1baed06e5e7c70a2ebe8b074a55827e209b9601a906b7b7784f8b1e295aabbf"
+    },
+    "openlakehouse-redis": {
+      "reference": "redis:7.4-alpine",
+      "id": "sha256:eab78b9649d5ca8b91192621c91136c9c1465a81338fb686fbc02bac4dd851ae"
+    },
+    "openlakehouse-traefik": {
+      "reference": "traefik:v3.2",
+      "id": "sha256:bad473e229817451eca31f4db40b4407f0593aec6515e0c3a6031b57f3155555"
+    }
+  },
+  "relay_was_active": true,
+  "omits": [
+    "dependency caches and virtualenvs",
+    "TLS private keys",
+    "Docker image binaries (rebuild local images from source, pull upstream base images)"
+  ],
+  "note": "Private backup. Persistent Docker volumes were copied after the project containers stopped; the containers were then restarted. Tar preserves ownership and permissions. Use compatible image versions, restore raw volumes with containers stopped, and review compose settings before start. No restore drill performed."
+}
